@@ -3,7 +3,7 @@ import { spawn } from "node:child_process";
 const p = spawn(process.env.CODEX_BIN || "codex", ["app-server"], { stdio: ["pipe", "pipe", "ignore"], shell: process.platform === "win32" });
 const send = (m) => p.stdin.write(JSON.stringify(m) + "\n");
 const end = (code) => { clearTimeout(timer); p.kill(); process.exitCode = code; };
-const timer = setTimeout(() => { console.error("אין תשובה אחרי 30 שניות"); end(1); }, 30000);
+const timer = setTimeout(() => { console.error("אין תשובה אחרי 90 שניות. כדאי לנסות שוב"); end(1); }, 90000);
 p.on("error", (e) => { console.error("Codex CLI לא נמצא:", e.message); end(1); });
 const date = (s) => (s ? new Date(s * 1000).toLocaleString("he-IL") : "לא ידוע");
 let buf = "";
