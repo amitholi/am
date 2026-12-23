@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>אבחון איפוס מכסה</title>
+<meta name="claude:search" content="כלי בעברית לאבחון איפוס של מכסת השימוש ב־ChatGPT Pro וב־Codex. ממלאים מה נראה לפני האירוע ואחריו ומקבלים הסברים אפשריים, תשעה תנאי בדיקה ורשימת ראיות חסרות. כולל בדיקת זכאות למימוש איפוס שמור, טבלת מקרים, ציר זמן ומקורות. נראה כמו טופס אבחון לצד טבלה מסורגלת.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#f0ece6);--panel:light-dark(#fff,#24211e);--rule:light-dark(#141210,#8d867d);--soft:light-dark(#cfcac2,#3d3833);--mute:light-dark(#5a554e,#b5aea4);--brick:light-dark(#b8301a,#ff8a70);--deep:light-dark(#141210,#0c0b0a);--field:light-dark(#f6f4f1,#171513)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(16px,calc((100vw - 1240px)/2),4vw)}
+header.band{padding-bottom:0}.first{padding-top:20px}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800;line-height:1.05;margin:0 0 12px}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:800;line-height:1.1;margin:0 0 16px}
+h3{font-size:19px;font-weight:700;margin:28px 0 8px}
+p{max-width:68ch;margin:0 0 12px}.intro{font-size:17px}.note{font-size:14px;color:var(--mute)}
+a{color:inherit;text-underline-offset:3px}a:hover{color:var(--brick)}
+nav{display:flex;gap:22px;border-top:3px solid var(--rule)}nav a{flex:none;padding:10px 0;min-height:44px;font-weight:500}
+.scroll,pre{overflow-x:auto}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px;align-items:start}.even{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}
+.panel{background:var(--panel);color:var(--ink);padding:clamp(16px,2vw,26px);border-top:3px solid var(--rule)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;align-items:end}
+label{display:block;font-size:14px;font-weight:500}.wide{grid-column:1/-1}
+input,select,textarea,button{font:inherit;font-size:16px;color:inherit}
+input,select{display:block;width:100%;height:44px;margin-top:4px;padding:0 10px;background:var(--field);border:1px solid var(--mute);border-radius:0}
+textarea{display:block;width:100%;margin-top:12px;padding:10px;background:var(--field);border:1px solid var(--mute)}[hidden]{display:none}
+button{min-height:44px;padding:8px 16px;background:var(--panel);border:1px solid var(--rule);cursor:pointer;font-weight:500;text-align:start}
+button:hover{border-color:var(--brick);color:var(--brick)}
+:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.presets small{display:block;font-size:13px;font-weight:400;color:var(--mute)}
+.presets [aria-pressed=true]{background:var(--ink);color:var(--bg)}.presets [aria-pressed=true] small{color:inherit}
+.big{font-size:clamp(23px,2.6vw,31px);font-weight:800;line-height:1.15;margin:0 0 8px}
+.warn{border:1px solid var(--brick);padding:10px 12px;margin:10px 0}
+.exp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;border-top:1px solid var(--soft);padding:10px 0}
+.exp b{font-weight:700}.exp p{grid-column:1/-1;font-size:15px;margin:0}.exp.off{color:var(--mute)}
+.tag{font-size:14px;font-weight:700;white-space:nowrap}.supported .tag{background:var(--ink);color:var(--panel);padding:0 8px}.unproven .tag{color:var(--brick)}
+ul,ol{padding:0;margin:0 0 16px;list-style:none}li{border-top:1px solid var(--soft);padding:8px 0}
+.dark li{border-color:var(--mute)}
+.conds li{display:flex;gap:12px}.m{display:inline-block;width:1.4em;flex:none;text-align:center;font-weight:800}.m.n{color:var(--brick)}.m.u{color:var(--mute);font-weight:400}
+.dark{background:var(--deep);color:#f0ece6}.guard{margin-top:28px}.dark button{color:var(--ink)}.dark button:hover{color:var(--brick)}
+pre{background:var(--panel);color:var(--ink);padding:16px;margin:14px 0 0;font:14px/1.6 ui-monospace,Consolas,monospace;text-align:left;white-space:pre-wrap}
+.route{border-top:1px solid var(--soft);padding:14px 0}.route:first-child{border:0;padding-top:0}.route p{margin:4px 0 0}
+table{width:100%;border-collapse:collapse;border-top:3px solid var(--rule);font-size:15px}
+th{text-align:start;font-size:14px;font-weight:500;color:var(--mute);padding:8px}td{border-top:1px solid var(--soft);padding:10px 8px;vertical-align:top;text-align:start}
+.rulings td:last-child{font-weight:700;width:34%}.rulings small{display:block;font-weight:400;color:var(--mute);font-size:13px}.rulings .n{color:var(--brick)}
+.cases td:first-child{font-weight:700}.cases small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.filters{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin-bottom:12px}.filters select{width:auto;background:var(--panel)}#f-count{padding-bottom:10px;color:var(--mute)}
+.matrix{min-width:820px}.matrix th{vertical-align:bottom;font-size:13px}.matrix td:first-child{white-space:nowrap;font-weight:500}
+#timeline li{display:grid;grid-template-columns:11em minmax(0,1fr) 6em;gap:14px}#timeline time{font-weight:700}#timeline span:last-child{font-size:14px;color:var(--mute)}#timeline .official time,#timeline .official span:last-child{color:var(--brick)}
+#source-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:36px}#source-list small{display:block;color:var(--mute);font-size:14px}
+@media(max-width:860px){.split,.even,#source-list{grid-template-columns:minmax(0,1fr)}.even{gap:0}}
+@media(max-width:600px){#timeline li{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}#timeline li span:nth-child(2){grid-column:1/-1;grid-row:2}
+.stack thead{display:none}.stack tr{display:block;border-top:1px solid var(--rule);padding:10px 0}.stack td{display:grid;grid-template-columns:6.5em minmax(0,1fr);border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:400;font-size:14px}.rulings td:last-child{width:auto}.stack td small{grid-column:2}}
+@media(max-width:420px){form{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band">
+  <h1>מה איפס את המכסה?</h1>
+  <p class="intro">מלאו מה ראיתם לפני האיפוס ואחריו, וקבלו את ההסברים האפשריים. <strong>אין ראיה מספקת שפרומפט יכול ליצור איפוס כשאין איפוס שמור.</strong> פרומפט יכול לממש איפוס שכבר קיים.</p>
+  <nav class="scroll" aria-label="חלקי הדף"><a href="#diagnose">מה קרה אצלי</a><a href="#redeem">האם אפשר לממש עכשיו</a><a href="#evidence">הראיות</a><a href="#sources">מקורות</a></nav>
+</header>
+<main>
+<section id="diagnose" class="band first">
+  <h2>מה קרה אצלי</h2>
+  <div class="presets" id="presets" role="group" aria-label="טעינת מקרה"></div>
+  <div class="split">
+    <form id="dx" class="panel" autocomplete="off"></form>
+    <div class="panel result">
+      <div id="verdict" aria-live="polite"></div>
+      <h3>כל ההסברים</h3>
+      <div id="explanations"></div>
+    </div>
+  </div>
+  <div class="split even">
+    <div><h3>תשעת התנאים להוכחת הטענה</h3><p class="note">הסימון נשען על מה שהוזן, לא על אימות מול OpenAI.</p><ul id="conditions" class="conds"></ul></div>
+    <div><h3>ראיות שחסרות</h3><ul id="missing"></ul>
+      <button type="button" id="copy-summary">העתקת הסיכום</button> <span id="copy-summary-msg" role="status"></span>
+      <textarea id="summary" readonly hidden aria-label="סיכום להעתקה" rows="12"></textarea></div>
+  </div>
+</section>
+<section id="redeem" class="band dark">
+  <h2>האם אפשר לממש עכשיו</h2>
+  <p class="intro">הבדיקה חלה על איפוס שמור (banked reset) שכבר מופיע בחשבון. הדף אינו מתחבר לחשבון ואינו מממש דבר.</p>
+  <div class="split">
+    <form id="el" class="panel" autocomplete="off"></form>
+    <div class="panel" id="el-out" aria-live="polite"></div>
+  </div>
+  <div class="guard">
+    <h3>מניעת מימוש בטעות</h3>
+    <p>האמצעי המתועד הוא לכבות את <bdi>Allow your assistant to use resets</bdi> ביישום למחשב. אפשר להוסיף גם הוראה לסוכן, למשל בקובץ <bdi>AGENTS.md</bdi>. ההוראה היא שכבה נוספת בלבד, וציות לה אינו מובטח.</p>
+    <button type="button" id="copy-guard">העתקת ההוראה</button> <span id="copy-guard-msg" role="status"></span>
+    <pre id="guard" dir="ltr">Never redeem or consume a banked usage reset unless I explicitly ask you to
+in the current message, for example "use my banked reset now".
+"Continue", "resume", "继续", "usage reset", or a complaint about wasted usage
+is not permission. If usage runs out, stop and tell me. Before any redemption,
+state how many resets are available and wait for my confirmation.</pre>
+  </div>
+</section>
+<section id="evidence" class="band">
+  <h2>אף מקרה לא עומד בכל תשעת התנאים</h2>
+  <table class="stack rulings"><thead><tr><th>טענה</th><th>הכרעה</th></tr></thead><tbody id="rulings"></tbody></table>
+  <h3>11 המקרים</h3>
+  <div class="filters"><label>סוג <select id="f-type"><option value="">הכול</option><option value="banked">מימוש איפוס שמור</option><option value="auto">איפוס אוטומטי</option><option value="merge">איחוד מכסות</option></select></label>
+  <label>אימות <select id="f-check"><option value="">הכול</option><option value="checked">נקרא מחדש</option><option value="report">לפי הדוח בלבד</option></select></label><span id="f-count" role="status"></span></div>
+  <table class="stack cases"><thead><tr><th>מקור</th><th>תאריך</th><th>מנוי</th><th>מכסה</th><th>איפוסים</th><th>הסבר חלופי</th><th>דירוג</th></tr></thead><tbody id="cases"></tbody></table>
+  <p class="note">המכסה היא האחוז שנותר, לפני ← אחרי. בדירוג, האות היא אמינות המקור: A רשמי, B מאומת עצמאית, C עם תיעוד, D לא מאומת, E אנונימי. הספרה היא הסיבתיות ביחס לטענת הפרומפט: 1 הוכחה, 4 ראיות לא מספיקות, 5 סתירה לראיות.</p>
+  <h3>התנאים בכל מקרה</h3>
+  <div class="scroll" tabindex="0" role="region" aria-label="טבלת תנאים"><table class="matrix"><thead id="mx-head"></thead><tbody id="mx-body"></tbody></table></div>
+  <p class="note">✓ יש ראיה תומכת, ~ ראיה חלקית או טענה, ✗ הראיות סותרות, ? אין מידע.</p>
+  <h3>ציר הזמן, 2026 (UTC)</h3>
+  <ol id="timeline"></ol>
+  <div class="split even">
+    <div><h3>מה השתנה מאז הדוח</h3><ul id="changes"></ul></div>
+    <div><h3>שאלות פתוחות</h3><ul id="open"></ul></div>
+  </div>
+</section>
+<section id="sources" class="band">
+  <h2>מקורות</h2>
+  <p>המקורות שמסומנים „נקרא מחדש” נבדקו ב־23.12.2026. דפי GitHub היו חסומים מסביבת הבדיקה, ולכן הם מוצגים לפי הדוח בלבד. התמונות בדיונים לא נבדקו שוב.</p>
+  <ul id="source-list"></ul>
+</section>
+</main>
+<script>
+{
+// מנוע ההכרעה. פונקציות טהורות: אין גישה לרשת, לשעון או ל־DOM.
+// null או שדה חסר = "לא ידוע". כל הזמנים במילישניות UTC, כל האחוזים = מכסה שנותרה.
+
+const HOUR = 3600e3;
+const MIN = 60e3;
+const LAST_WINDOW = 48 * HOUR;
+
+const KNOWN_EVENTS = [
+  {
+    id: "aug1", explains: "global", source: "x-tibo",
+    from: Date.UTC(2026, 7, 1, 3, 32, 37), to: Date.UTC(2026, 7, 2, 3, 32, 37),
+    text: "נציג OpenAI הודיע על איפוס מכסות ב־1.8.2026 בשעה 03:32:37 UTC, פחות מיממה לפני האירוע שהוזן.",
+  },
+  {
+    id: "sep9", explains: "global", source: "status",
+    from: Date.UTC(2026, 8, 9, 11, 30), to: Date.UTC(2026, 8, 9, 17, 54, 12),
+    text: "האירוע סמוך לתקלה הרשמית של איפוסים בלתי צפויים מ־9.9.2026 (17:29 עד 17:54 UTC).",
+  },
+  {
+    id: "dec14", explains: "allocation", source: "release-notes",
+    from: Date.UTC(2026, 11, 14), to: Date.UTC(2026, 11, 24),
+    text: "האירוע חל בתקופת המעבר למכסה משותפת, שהחל ב־14.12.2026.",
+  },
+];
+
+const known = (v) => v !== null && v !== undefined;
+
+function diagnose(raw = {}) {
+  const i = { ...raw };
+  const quotaKnown = known(i.quotaBefore) && known(i.quotaAfter);
+  const rose = quotaKnown ? i.quotaAfter > i.quotaBefore : null;
+  const dropped = known(i.bankedBefore) && known(i.bankedAfter) && i.bankedAfter < i.bankedBefore;
+  const redeemed = i.history === "used" || dropped || i.assistantAction === "yes";
+  const missing = missingEvidence(i);
+  const conflicts = findConflicts(i, dropped);
+
+  const match = (kind) => known(i.eventAt)
+    ? KNOWN_EVENTS.find((e) => e.explains === kind && i.eventAt >= e.from && i.eventAt <= e.to)
+    : undefined;
+
+  const explanations = [
+    explainBanked(i, dropped),
+    explainGlobal(i, match("global")),
+    explainScheduled(i),
+    explainAllocation(i, match("allocation")),
+    explainPaid(i),
+    explainDisplay(i),
+    explainPrompt(i),
+  ];
+
+  const result = {
+    outcome: "explained",
+    lead: null,
+    trigger: triggerOf(i, redeemed),
+    explanations,
+    conditions: nineConditions(i, rose, match("global")),
+    missing,
+    conflicts,
+  };
+
+  if (!known(i.quotaBefore) && !known(i.quotaAfter) && !redeemed) return { ...result, outcome: "insufficient" };
+  if (rose === false && !redeemed) return { ...result, outcome: "no-reset" };
+
+  const best = explanations
+    .filter((e) => e.id !== "prompt" && e.status !== "ruled-out" && e.weight > 1)
+    .sort((a, b) => b.weight - a.weight)[0];
+  if (best) return { ...result, lead: best.id };
+
+  const alive = explanations.filter((e) => e.id !== "prompt" && e.status !== "ruled-out");
+  const onlyGlobal = alive.length === 1 && alive[0].id === "global";
+  const promptOpen = explanations.find((e) => e.id === "prompt").status === "unproven";
+  const chatted = i.chat === "generic" || i.chat === "explicit";
+  return { ...result, outcome: rose && onlyGlobal && promptOpen && chatted ? "anomalous" : "open" };
+}
+
+// weight: 3 = ראיה ישירה, 2 = ראיה נסיבתית ספציפית, 1 = אפשרי בלי ראיה, 0 = נשלל
+const verdict = (id, status, weight, why, source) => ({ id, status, weight, why, source });
+
+function explainBanked(i, dropped) {
+  if (i.history === "used" && i.bankedBefore === 0)
+    return verdict("banked", "possible", 2, "ההיסטוריה מציגה Reset used, אך הוזן שהמלאי היה אפס לפני האירוע. אחד הנתונים שגוי, או שהתקבל איפוס בין שתי הבדיקות.", "resets");
+  if (i.history === "used")
+    return verdict("banked", "supported", 3, "הרישום Reset used פירושו שמומש איפוס שמור. הוא אינו מגלה מי או מה הפעיל את המימוש.", "resets");
+  if (dropped)
+    return verdict("banked", "supported", 3, "מלאי האיפוסים ירד בין שתי הבדיקות. יש לוודא שהאיפוס לא פג פשוט באותו זמן.", "resets");
+  if (i.bankedBefore === 0)
+    return verdict("banked", "ruled-out", 0, "לפי הנתונים שהוזנו, לא היה איפוס שמור למימוש.", "resets");
+  if (i.assistantAction === "yes")
+    return verdict("banked", "supported", 3, "נראתה בשיחה פעולת מימוש של העוזר. כדאי לאמת אותה מול ההיסטוריה.", "resets");
+  if (i.history === "none")
+    return verdict("banked", "ruled-out", 0, "מימוש של איפוס שמור מופיע בהיסטוריה במשך 30 יום, והיא נבדקה ולא נמצא בה רישום.", "resets");
+  return verdict("banked", "possible", 1, "לא ידוע אם היה איפוס שמור לפני האירוע. מלאי אפס אחריו אינו מוכיח אפס לפניו.", "resets");
+}
+
+function explainGlobal(i, hit) {
+  if (hit) return verdict("global", "possible", 2.5, `${hit.text} הסמיכות תומכת בהסבר ואינה מוכיחה אותו.`, hit.source);
+  if (i.announced === "yes")
+    return verdict("global", "possible", 2, "נמצאה הודעה על איפוס סמוך לאירוע. גם באיפוס „גלובלי” לא כל חשבון נכלל, ולכן אין בכך הוכחה.", "resets");
+  return verdict("global", "possible", 1, "איפוס אוטומטי אינו נרשם בהיסטוריה ואינו משנה את המלאי, ולכן אי אפשר לשלול אותו מתוך החשבון.", "resets");
+}
+
+function explainScheduled(i) {
+  if (!known(i.eventAt) || !known(i.scheduledAt))
+    return verdict("scheduled", "possible", 1, "חסר מועד האירוע או מועד הרענון שהוצג לפניו.", "resets");
+  if (i.eventAt >= i.scheduledAt - 10 * MIN)
+    return verdict("scheduled", "supported", 2.8, "המכסה המלאה נצפתה במועד הרענון שהוצג מראש או אחריו.", "resets");
+  return verdict("scheduled", "ruled-out", 0, `האירוע קדם למועד הרענון שהוצג ב־${span(i.scheduledAt - i.eventAt)}.`, "resets");
+}
+
+function explainAllocation(i, hit) {
+  if (i.merged === "yes")
+    return verdict("allocation", "possible", 2.4, "המכסה של ChatGPT ושל Codex אוחדה סמוך לאירוע. כמה משתמשים דיווחו על איפוס עם האיחוד. לא נמצא לכך אישור רשמי.", "ld-merge");
+  if (i.planChange === "yes")
+    return verdict("allocation", "possible", 2.3, "שינוי תוכנית סמוך לאירוע יכול להחליף את הקצאת השימוש.", "shared");
+  if (i.merged === "no" && i.planChange === "no")
+    return verdict("allocation", "ruled-out", 0, "לפי הנתונים שהוזנו, לא היה שינוי תוכנית ולא איחוד מכסות.", "shared");
+  if (hit) return verdict("allocation", "possible", 1.5, `${hit.text} כדאי לבדוק אם המכסה בחשבון אוחדה.`, hit.source);
+  return verdict("allocation", "possible", 1, "לא ידוע אם השתנתה התוכנית או הקצאת השימוש.", "shared");
+}
+
+function explainPaid(i) {
+  if (i.purchase === "yes")
+    return verdict("paid", "possible", 2.2, "בוצעה רכישה סמוך לאירוע. קבלה מאשרת רכישה, אך לא שהאיפוס הוחל.", "resets");
+  if (i.purchase === "no") return verdict("paid", "ruled-out", 0, "לפי הנתונים שהוזנו, לא בוצעה רכישה.", "resets");
+  return verdict("paid", "possible", 1, "איפוס בתשלום אינו מופיע בהיסטוריה. יש לבדוק קבלות.", "resets");
+}
+
+function explainDisplay(i) {
+  if (i.secondView === "yes")
+    return verdict("display", "ruled-out", 0, "אותו ערך הופיע גם אחרי רענון ובממשק נוסף.", "resets");
+  if (i.secondView === "no")
+    return verdict("display", "possible", 2.1, "הממשקים הציגו ערכים שונים. ייתכן שאחד מהם טרם התעדכן.", "resets");
+  return verdict("display", "possible", 1, "התצוגה עשויה להתעדכן באיחור. יש לרענן ולבדוק בממשק נוסף.", "resets");
+}
+
+function explainPrompt(i) {
+  if (known(i.bankedBefore) && i.bankedBefore > 0)
+    return verdict("prompt", "ruled-out", 0, "הטענה מניחה מלאי אפס, וכאן היה איפוס שמור זמין.", "report");
+  if (i.chat === "none") return verdict("prompt", "ruled-out", 0, "לא הייתה שיחה סמוך לאירוע.", "report");
+  return verdict("prompt", "unproven", 0, "לא נמצא תיעוד שפרומפט יוצר איפוס כשהמלאי אפס. סמיכות זמנים בין הודעה לאיפוס אינה מוכיחה זאת.", "report");
+}
+
+function triggerOf(i, redeemed) {
+  if (!redeemed) return null;
+  return i.assistantAction === "yes" ? "assistant" : "unknown";
+}
+
+function nineConditions(i, rose, globalHit) {
+  const yn = (v, yes, no) => (!known(v) ? "u" : yes(v) ? "y" : no ? "n" : "p");
+  const scheduled = explainScheduled(i).status;
+  const noChange = i.purchase === "no" && i.planChange === "no" && i.merged === "no";
+  const change = [i.purchase, i.planChange, i.merged].includes("yes");
+  const anyChange = [i.purchase, i.planChange, i.merged].some((v) => v === "no");
+  const causalNo = (known(i.bankedBefore) && i.bankedBefore > 0) || i.chat === "none" || Boolean(globalHit);
+  return [
+    { id: "pro", label: "מנוי Pro", state: yn(i.plan, (p) => p === "pro", true) },
+    { id: "zero", label: "אפס איפוסים לפני האירוע", state: yn(i.bankedBefore, (b) => b === 0, true) },
+    { id: "used", label: "המכסה נוצלה", state: yn(i.quotaBefore, (q) => q < 100, true) },
+    { id: "chat", label: "הייתה פעולה בשיחה", state: yn(i.chat, (c) => c !== "none", true) },
+    { id: "rise", label: "המכסה עלתה", state: rose === null ? "u" : rose ? "y" : "n" },
+    { id: "notScheduled", label: "נשלל רענון מתוזמן", state: { "ruled-out": "y", supported: "n", possible: "u" }[scheduled] },
+    { id: "notGlobal", label: "נשלל איפוס גלובלי", state: globalHit || i.announced === "yes" ? "n" : i.announced === "no" ? "p" : "u" },
+    { id: "noChange", label: "נשללו רכישה ושינוי תוכנית", state: change ? "n" : noChange ? "y" : anyChange ? "p" : "u" },
+    { id: "causal", label: "קשר סיבתי לפרומפט", state: causalNo ? "n" : "u" },
+  ];
+}
+
+function findConflicts(i, dropped) {
+  const out = [];
+  if (i.bankedBefore === 0 && i.history === "used") out.push("הוזן מלאי אפס לפני האירוע, אך ההיסטוריה מציגה מימוש של איפוס שמור.");
+  if (dropped && i.history === "none") out.push("המלאי ירד, אך אין רישום מימוש בהיסטוריה. ייתכן שהאיפוס פג.");
+  if (i.bankedBefore === 0 && i.assistantAction === "yes") out.push("הוזן מלאי אפס, אך נראתה פעולת מימוש של העוזר. הודעה של העוזר לבדה אינה ראיה חשבונאית.");
+  if (i.toggle === "off" && i.assistantAction === "yes") out.push("ההרשאה לעוזר כבויה, אך נראתה פעולת מימוש שלו. ייתכן שההגדרה שונתה אחרי האירוע.");
+  return out;
+}
+
+function missingEvidence(i) {
+  const need = [
+    ["plan", "צילום של סוג המנוי"],
+    ["quotaBefore", "אחוז המכסה לפני האירוע"],
+    ["quotaAfter", "אחוז המכסה אחרי האירוע"],
+    ["bankedBefore", "צילום של מלאי האיפוסים לפני האירוע"],
+    ["bankedAfter", "צילום של מלאי האיפוסים אחרי האירוע"],
+    ["eventAt", "מועד האירוע המדויק"],
+    ["scheduledAt", "מועד הרענון שהוצג לפני האירוע"],
+    ["history", "בדיקת היסטוריית האיפוסים ביישום למחשב, בתוך 30 יום"],
+    ["chat", "תיעוד השיחה סמוך לאירוע"],
+    ["assistantAction", "בדיקה אם העוזר ביצע פעולת מימוש"],
+    ["announced", "חיפוש הודעה על איפוס או תקלה באותו זמן"],
+    ["merged", "בדיקה אם המכסה אוחדה עם ChatGPT"],
+    ["planChange", "בדיקה אם התוכנית השתנתה"],
+    ["purchase", "בדיקת קבלות על רכישת איפוס"],
+    ["secondView", "אותו נתון אחרי רענון ובממשק נוסף"],
+  ];
+  return need.filter(([k]) => !known(i[k])).map(([id, text]) => ({ id, text }));
+}
+
+function span(ms) {
+  const min = Math.round(Math.abs(ms) / MIN);
+  if (min < 60) return `${min} דקות`;
+  const h = Math.floor(min / 60);
+  if (h < 48) return min % 60 ? `${h} שעות ו־${min % 60} דקות` : `${h} שעות`;
+  const d = Math.floor(h / 24);
+  return h % 24 ? `${d} ימים ו־${h % 24} שעות` : `${d} ימים`;
+}
+
+// ---- זכאות למימוש ----
+
+const DUAL = ["plus", "business"];
+
+function checkEligibility({ plan, weekly, fiveHour, banked, expiresAt, toggle, now }) {
+  const allowances = DUAL.includes(plan) || !known(plan) ? [weekly, fiveHour] : [weekly];
+
+  if (banked === 0) return both("no", "אין איפוס שמור, ולכן אין מה לממש. ניסוח הבקשה לא משנה זאת.");
+  if (known(expiresAt) && expiresAt <= now) return both("no", "תוקף האיפוס פג.");
+
+  const below = (test) => {
+    if (allowances.some((a) => known(a) && test(a))) return "yes";
+    return allowances.some((a) => !known(a)) ? "unknown" : "no";
+  };
+
+  return { manual: manual(), assistant: assistant() };
+
+  function manual() {
+    if (!known(banked)) return say("unknown", "חסר מספר האיפוסים הזמינים.");
+    if (below((a) => a < 80) === "yes")
+      return say("yes", known(expiresAt) ? "יש איפוס בתוקף, ומכסה אחת לפחות מתחת ל־80%." : "מכסה אחת לפחות מתחת ל־80%. יש לוודא שהאיפוס עדיין בתוקף.");
+    const under100 = below((a) => a < 100);
+    if (known(expiresAt) && expiresAt - now <= LAST_WINDOW) {
+      if (under100 === "yes") return say("yes", "האיפוס פג בתוך 48 שעות, ולכן די במכסה אחת מתחת ל־100%.");
+      return under100 === "no" ? say("no", "כל המכסות מלאות. מימוש לא ישחזר דבר.") : say("unknown", "חסר אחוז המכסה שנותרה.");
+    }
+    if (below((a) => a < 80) === "unknown") return say("unknown", "חסר אחוז המכסה שנותרה.");
+    if (under100 === "no") return say("no", "כל המכסות מלאות. מימוש לא ישחזר דבר.");
+    if (!known(expiresAt)) return say("unknown", "המכסה 80% או יותר. אפשר לממש רק ב־48 השעות שלפני הפקיעה, ומועד הפקיעה חסר.");
+    return say("no", "נדרשת מכסה מתחת ל־80%. ב־48 השעות שלפני הפקיעה די בפחות מ־100%.");
+  }
+
+  function assistant() {
+    if (toggle === "off") return say("no", "ההרשאה Allow your assistant to use resets כבויה.");
+    const low = below((a) => a <= 10);
+    if (low === "no") return say("no", "העוזר יכול לממש רק כשנותרו 10% או פחות באחת המכסות.");
+    if (!known(banked)) return say("unknown", "חסר מספר האיפוסים הזמינים.");
+    if (!known(toggle)) return say("unknown", "יש לבדוק ביישום למחשב אם ההרשאה Allow your assistant to use resets פעילה.");
+    if (low === "unknown") return say("unknown", "חסר אחוז המכסה שנותרה.");
+    return say("yes", known(expiresAt) ? "ההרשאה פעילה, יש איפוס בתוקף ונותרו 10% או פחות." : "ההרשאה פעילה ונותרו 10% או פחות. יש לוודא שהאיפוס עדיין בתוקף.");
+  }
+}
+
+const say = (status, why) => ({ status, why });
+const both = (status, why) => ({ manual: say(status, why), assistant: say(status, why) });
+
+// נתוני הדוח. check: "checked" = נקרא מחדש ב־23.12.2026, "report" = לפי הדוח בלבד.
+const gh = (n) => `https://github.com/openai/codex/issues/${n}`;
+const ld = (n) => `https://linux.do/t/topic/${n}`;
+
+const PRESETS = [
+  {
+    id: "68112", label: "GitHub #68112", note: "Pro, מ־5% ל־95%, 14.12",
+    input: {
+      plan: "pro", quotaBefore: 5, quotaAfter: 95, bankedAfter: 0,
+      eventAt: Date.UTC(2026, 11, 14, 14, 11), scheduledAt: Date.UTC(2026, 11, 19, 7, 12, 21), history: "used",
+    },
+  },
+  {
+    id: "36436", label: "GitHub #36436", note: "מ־68% ל־100%, 1.8",
+    input: {
+      quotaBefore: 68, quotaAfter: 100,
+      eventAt: Date.UTC(2026, 7, 1, 3, 36, 23), scheduledAt: Date.UTC(2026, 7, 5, 9, 5, 54), chat: "none",
+    },
+  },
+  {
+    id: "41593pro", label: "תגובת Pro ב־#41593", note: "מעל 90% לפני, 5.9",
+    input: {
+      plan: "pro", quotaBefore: 91, bankedBefore: 1,
+      eventAt: Date.UTC(2026, 8, 5, 15, 34, 4), chat: "generic", assistantAction: "yes",
+    },
+  },
+  {
+    id: "merge", label: "איחוד מכסות", note: "דוגמה להמחשה, דצמבר",
+    input: {
+      plan: "pro", quotaBefore: 8, quotaAfter: 100,
+      eventAt: Date.UTC(2026, 11, 15, 3, 29), scheduledAt: Date.UTC(2026, 11, 20, 3, 29),
+      history: "none", merged: "yes", planChange: "no", purchase: "no",
+    },
+  },
+];
+
+// marks: Pro, אפס לפני, נוצלה, שיחה, עלייה, לא מתוזמן, לא גלובלי, לא שינוי, סיבתיות
+const CASES = [
+  { id: "GitHub #33513", url: gh(33513), date: "16.7.2026", plan: "לא אומת", quota: "27% ← 100%", banked: "נטען שלא התקבלו איפוסי המבצע", alt: "איפוס אוטומטי במסגרת מבצע", type: "auto", rel: "D", cause: 4, marks: "uppupuuuu", check: "report" },
+  { id: "GitHub #36436", url: gh(36436), date: "1.8.2026", plan: "לא אומת", quota: "68% ← 100%", banked: "לא ידוע", alt: "הודעה רשמית על איפוס 3 דקות ו־46 שניות קודם", type: "auto", rel: "C", cause: 5, marks: "uuynyynun", check: "report" },
+  { id: "GitHub #41593", url: gh(41593), date: "30.8.2026", plan: "לא צוין", quota: "נטען שהייתה מלאה", banked: "לפחות 1 לפני", alt: "מימוש איפוס קיים אחרי ניסוח דו־משמעי", type: "banked", rel: "D", cause: 5, marks: "unnpuuuun", check: "report" },
+  { id: "GitHub #41801", url: gh(41801), date: "31.8.2026", plan: "לא אומת", quota: "לא ידוע", banked: "לפחות 1, ירד ב־1", alt: "שימוש באיפוס שמור כ„פיצוי”", type: "banked", rel: "C", cause: 5, marks: "unpyuuuun", check: "report" },
+  { id: "#41593, תגובת Plus", url: gh(41593), date: "6.9.2026", plan: "Plus", quota: "אחרי איפוס ידני", banked: "לפחות 1 ← 0", alt: "צריכת איפוס שני אחרי 继续", type: "banked", rel: "D", cause: 5, marks: "nnppuuuun", check: "report" },
+  { id: "#41593, תגובת Pro", url: gh(41593), date: "6.9.2026", plan: "Pro", quota: "מעל 90% לפני", banked: "לפחות 1 לפני", alt: "פרשנות שגויה ומימוש שני", type: "banked", rel: "C", cause: 5, marks: "pnppuuuun", check: "report" },
+  { id: "LINUX DO #2887116", url: ld(2887116), date: "10.9.2026", plan: "לא אומת", quota: "אזלה, לפי העדויות", banked: "היה איפוס, דווח שנצרך", alt: "בלבול בין מכסת גיבוי לאיפוס", type: "banked", rel: "C", cause: 5, marks: "unpyupuun", check: "checked" },
+  { id: "LINUX DO #3061341", url: ld(3061341), date: "22.10.2026", plan: "לא אומת", quota: "לא ידוע", banked: "היה איפוס, נעלם", alt: "אישור בממשק בלי לשים לב, לפי המחבר", type: "banked", rel: "C", cause: 5, marks: "unupuuuun", check: "checked" },
+  { id: "GitHub #68112", url: gh(68112), date: "15.12.2026", plan: "Pro 10×", quota: "5% ← 95%", banked: "לא ידוע ← 0", alt: "מימוש שמור מתועד, הגורם לא זוהה", type: "banked", rel: "C", cause: 4, marks: "puyuyyuuu", check: "report" },
+  { id: "LINUX DO #3373707", url: ld(3373707), date: "16.12.2026", plan: "Pro 200", quota: "לא ידוע ← 100%", banked: "לא ידוע", alt: "איפוס אוטומטי או מעבר למכסה משותפת", type: "merge", rel: "C", cause: 4, marks: "yuuuppuuu", check: "checked" },
+  { id: "#3373707, תגובת Pro 100", url: ld(3373707), date: "16.12.2026", plan: "Pro 100", quota: "דווח שהתחדשה", banked: "לא ידוע", alt: "שינוי משותף או איפוס אוטומטי", type: "merge", rel: "D", cause: 4, marks: "puuuppuuu", check: "checked" },
+];
+
+const TIMELINE = [
+  ["17.5", "דיון קוריאני ב־DCInside על איפוס בלתי צפוי", "user"],
+  ["11.6", "יומן השינויים של Codex: נוספה שמירת איפוסים ל־Plus ול־Pro, עם איפוס חינם אחד", "official"],
+  ["14.7 עד 21.7", "ארבעה שינויי חלון לפי #36436, בלי הסבר מאומת", "user"],
+  ["16.7", "#33513: איפוס מיידי במקום איפוסים לצבירה", "user"],
+  ["28.7", "PC Watch מדווח על איפוסים שיזמה OpenAI", "press"],
+  ["1.8, 03:32:37", "נציג OpenAI: „I have reset usage limits for Codex and ChatGPT Work.”", "official"],
+  ["1.8, 03:36:23", "#36436: המכסה עולה מ־68% ל־100%", "user"],
+  ["30.8, 01:43", "#41593: „usage reset. Resume the Goal” מתפרש כבקשת איפוס", "user"],
+  ["31.8, 02:30", "LINUX DO #2834154: משתמשי Pro ו־Plus מדווחים על איפוס רחב", "user"],
+  ["31.8, 06:00 בקירוב", "#41801: מימוש איפוס שמור אחרי בקשת פיצוי", "user"],
+  ["5.9, 15:34", "#41593: מימוש שני בחשבון Pro", "user"],
+  ["9.9, 17:29 עד 17:54", "OpenAI Status: תקלה של איפוסים בלתי צפויים", "official"],
+  ["10.9", "LINUX DO #2887116: שימוש לא מכוון באיפוסים", "user"],
+  ["22.10", "LINUX DO #3061341: צילום של הגדרת ההרשאה לעוזר", "user"],
+  ["14.12", "OpenAI: המכסה של ChatGPT ושל Codex משותפת, בפריסה הדרגתית", "official"],
+  ["14.12, 14:11", "#68112: נרשם Reset used", "user"],
+  ["15.12 עד 16.12", "LINUX DO: כמה משתמשים מדווחים שהאיפוס הגיע עם איחוד המכסה", "user"],
+];
+
+const RULINGS = [
+  ["פרומפט יכול לגרום למימוש של איפוס שמור זמין", "מאומת", "VERIFIED", "y"],
+  ["מכסה יכולה להתחדש בלי איפוס שמור, בפעולה אוטומטית של השירות", "מאומת", "VERIFIED", "y"],
+  ["העוזר מימש לכאורה איפוס בלי כוונה ברורה של המשתמש", "מאומת חלקית", "PARTIALLY VERIFIED", "p"],
+  ["איפוסים גלובליים שיוחסו לפרומפט", "ייחוס שגוי", "MISATTRIBUTED", "n"],
+  ["פרומפט יכול ליצור איפוס שבועי חדש כשהמלאי אפס", "לא בוסס", "UNSUBSTANTIATED", "n"],
+];
+
+const CHANGES = [
+  "ב־LINUX DO #3373707, ההודעה שהמכסות אוחדו (悲报，今天早上发现被合并了) היא של משתתף אחר, Riajyuu, מ־17.12. הדוח ייחס אותה למחבר הדיון, easejun.",
+  "ב־15.12 וב־16.12 כתבו כמה משתמשים, בשלושה דיונים, שחשבונות שאוחדו קיבלו גם איפוס. אחרים דיווחו על איפוס בלי איחוד. ההסבר התחזק ואין לו אישור רשמי.",
+  "ב־31.8 בשעה 02:30 UTC דיווחו משתמשי Pro ו־Plus על איפוס רחב, כשלוש שעות וחצי לפני האירוע ב־#41801. לא נמצא קשר מוכח ביניהם.",
+];
+
+const OPEN_QUESTIONS = [
+  "האם הייתה תקופה שבה המימוש פעל גם במלאי אפס?",
+  "מתי הוחלו בכל החשבונות סף ה־10% והרשאת העוזר?",
+  "האם המימושים מאוגוסט במכסה כמעט מלאה נבעו מתקלה שתוקנה?",
+  "האם כל שינויי החלון בדצמבר נבעו מאיחוד המכסות?",
+  "מה היה המלאי בחשבון #68112 מיד לפני 14:11 UTC, ומה הפעיל את המימוש?",
+  "האם יש דיווחים מלאים בקהילות שלא היו נגישות?",
+];
+
+const SOURCES = [
+  { id: "resets", title: "OpenAI: How resets work in Codex", url: "https://help.openai.com/en/articles/20001498-how-resets-work-in-codex", kind: "official", check: "checked" },
+  { id: "shared", title: "OpenAI: Understanding ChatGPT and Codex shared usage limits", url: "https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-shared-usage-limits", kind: "official", check: "checked" },
+  { id: "release-notes", title: "OpenAI: ChatGPT release notes", url: "https://help.openai.com/en/articles/6825453-chatgpt-release-notes", kind: "official", check: "checked" },
+  { id: "changelog", title: "OpenAI: ChatGPT & Codex changelog", url: "https://developers.openai.com/codex/changelog", kind: "official", check: "checked" },
+  { id: "status", title: "OpenAI Status: Investigating unexpected usage limit resets", url: "https://status.openai.com/incidents/01M23KG62KKK448RN434CQ64Z8", kind: "official", check: "checked" },
+  { id: "x-tibo", title: "Thibault Sottiaux ב־X, 1.8.2026", url: "https://x.com/thsottiaux/status/2083395449814229287", kind: "official", check: "report" },
+  { id: "gh-33513", title: "GitHub #33513", url: gh(33513), kind: "user", check: "report" },
+  { id: "gh-36436", title: "GitHub #36436", url: gh(36436), kind: "user", check: "report" },
+  { id: "gh-41593", title: "GitHub #41593", url: gh(41593), kind: "user", check: "report" },
+  { id: "gh-41801", title: "GitHub #41801", url: gh(41801), kind: "user", check: "report" },
+  { id: "gh-68112", title: "GitHub #68112", url: gh(68112), kind: "user", check: "report" },
+  { id: "gh-zip", title: "חבילת הראיות של #68112", url: "https://github.com/user-attachments/files/36361937/Codex-68112-evidence-full.zip", kind: "user", check: "report" },
+  { id: "ld-2887116", title: "LINUX DO #2887116", url: ld(2887116), kind: "user", check: "checked" },
+  { id: "ld-3061341", title: "LINUX DO #3061341", url: ld(3061341), kind: "user", check: "checked" },
+  { id: "ld-3373707", title: "LINUX DO #3373707", url: ld(3373707), kind: "user", check: "checked" },
+  { id: "ld-merge", title: "LINUX DO #3363914: איפוס עם איחוד המכסות", url: ld(3363914), kind: "user", check: "checked", added: true },
+  { id: "ld-3365137", title: "LINUX DO #3365137: דיווחים מ־15.12", url: ld(3365137), kind: "user", check: "checked", added: true },
+  { id: "ld-3371486", title: "LINUX DO #3371486: דיווחי Plus מ־16.12", url: ld(3371486), kind: "user", check: "checked", added: true },
+  { id: "ld-2834154", title: "LINUX DO #2834154: איפוס רחב ב־31.8", url: ld(2834154), kind: "user", check: "checked", added: true },
+  { id: "pcwatch", title: "PC Watch, 28.7.2026", url: "https://pc.watch.impress.co.jp/docs/news/2128476.html", kind: "press", check: "report" },
+  { id: "dcinside", title: "DCInside, 17.5.2026", url: "https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&no=1187837", kind: "user", check: "report" },
+];
+
+
+
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const YN = [["yes", "כן"], ["no", "לא"]];
+const MARK = { y: "✓", p: "~", n: "✗", u: "?" };
+const MARK_TEXT = { y: "נתמך", p: "חלקי", n: "נסתר", u: "לא ידוע" };
+const NAMES = {
+  banked: "מימוש איפוס שמור", global: "איפוס אוטומטי או תקלה בשירות", scheduled: "רענון שבועי מתוזמן",
+  allocation: "איחוד מכסות או שינוי תוכנית", paid: "איפוס בתשלום", display: "תצוגה שלא התעדכנה",
+  prompt: "הפרומפט יצר איפוס חדש",
+};
+const STATUS = { supported: "נתמך", possible: "אפשרי", "ruled-out": "נשלל", unproven: "לא בוסס" };
+
+// [שם, תווית, סוג או אפשרויות, רחב]
+const DX = [
+  ["plan", "מנוי", [["pro", "Pro"], ["plus", "Plus"], ["business", "Business"], ["other", "אחר"]]],
+  ["history", "היסטוריית האיפוסים מציגה", [["used", "Reset used סמוך לאירוע"], ["none", "אין רישום מימוש"]]],
+  ["quotaBefore", "מכסה שנותרה לפני (%)", "pct"],
+  ["quotaAfter", "מכסה שנותרה אחרי (%)", "pct"],
+  ["bankedBefore", "איפוסים שמורים לפני", "int"],
+  ["bankedAfter", "איפוסים שמורים אחרי", "int"],
+  ["eventAt", "מועד האירוע, לפי השעון שלך", "time", true],
+  ["scheduledAt", "מועד הרענון שהוצג לפני האירוע", "time", true],
+  ["chat", "מה נכתב בשיחה סמוך לאירוע", [["none", "לא הייתה שיחה"], ["generic", "„המשך” או ניסוח כללי"], ["explicit", "בקשה מפורשת לאיפוס"]], true],
+  ["assistantAction", "נראתה פעולת מימוש של העוזר", YN],
+  ["toggle", "ההרשאה לעוזר בעת הבדיקה", [["on", "פעילה"], ["off", "כבויה"]]],
+  ["announced", "נמצאה הודעה על איפוס באותו זמן", YN],
+  ["merged", "המכסה אוחדה עם ChatGPT", YN],
+  ["planChange", "התוכנית השתנתה", YN],
+  ["purchase", "נרכש איפוס", YN],
+  ["secondView", "אותו ערך אחרי רענון ובממשק נוסף", YN, true],
+];
+const EL = [
+  ["plan", "מנוי", [["pro", "Pro 100, 200 או 500"], ["plus", "Plus"], ["business", "Business Standard"], ["premium", "Business Premium"], ["go", "Go"]], true],
+  ["weekly", "מכסה שבועית שנותרה (%)", "pct"],
+  ["fiveHour", "מכסת 5 שעות שנותרה (%)", "pct"],
+  ["banked", "איפוסים שמורים זמינים", "int"],
+  ["toggle", "הרשאה לעוזר", [["on", "פעילה"], ["off", "כבויה"]]],
+  ["expiresAt", "תפוגת האיפוס, לפי השעון שלך", "time", true],
+];
+
+const field = (pre) => ([name, label, type, wide]) => {
+  const id = `${pre}-${name}`;
+  const control = Array.isArray(type)
+    ? `<select id="${id}"><option value="">לא ידוע</option>${type.map(([v, t]) => `<option value="${v}">${esc(t)}</option>`).join("")}</select>`
+    : type === "time" ? `<input id="${id}" type="datetime-local" step="1">`
+    : `<input id="${id}" type="number" inputmode="numeric" min="0" ${type === "pct" ? 'max="100"' : ""} step="1" placeholder="לא ידוע">`;
+  return `<label for="${id}"${wide ? ' class="wide"' : ""}>${esc(label)}${control}</label>`;
+};
+
+const toLocal = (ms) => new Date(ms - new Date(ms).getTimezoneOffset() * 60e3).toISOString().slice(0, 19);
+
+function read(pre, defs) {
+  const out = {};
+  for (const [name, , type] of defs) {
+    const e = $(`${pre}-${name}`);
+    const bad = !e.checkValidity();
+    e.toggleAttribute("aria-invalid", bad);
+    if (e.value === "" || bad) out[name] = null;
+    else if (type === "time") out[name] = new Date(e.value).getTime();
+    else out[name] = Array.isArray(type) ? e.value : Number(e.value);
+  }
+  return out;
+}
+function write(pre, defs, input) {
+  for (const [name, , type] of defs) {
+    const v = input[name];
+    $(`${pre}-${name}`).value = v === null || v === undefined ? "" : type === "time" ? toLocal(v) : v;
+  }
+}
+
+const HEAD = {
+  insufficient: ["אין די נתונים", "הזינו לפחות את המכסה לפני האירוע ואחריו, או בדקו את היסטוריית האיפוסים."],
+  "no-reset": ["לא נצפה איפוס", "לפי הנתונים שהוזנו, המכסה לא עלתה ואין סימן למימוש."],
+  open: ["כמה הסברים נשארו פתוחים", "אין ראיה שמבדילה ביניהם. השלימו את הראיות החסרות, ובעיקר היסטוריה, מלאי לפני האירוע ומועד הרענון."],
+  anomalous: ["מקרה חריג שמצדיק בדיקה", "ההסברים הרגילים נשללו לפי מה שהוזן, ונשאר איפוס אוטומטי שאינו נרשם בחשבון. זו אינה הוכחה שהפרומפט יצר איפוס. נדרש אישור פרטני מ־OpenAI."],
+};
+
+function headline(r) {
+  if (!r.lead) return HEAD[r.outcome];
+  const e = r.explanations.find((x) => x.id === r.lead);
+  const strength = e.status === "supported" ? "נתמך בנתונים שהוזנו." : "אפשרי, לא מוכח.";
+  const who = r.lead !== "banked" ? "" : r.trigger === "assistant" ? " לפי מה שהוזן, העוזר ביצע את המימוש." : " הגורם שהפעיל את המימוש לא ידוע.";
+  return [NAMES[r.lead], `ההסבר המוביל. ${strength}${who}`];
+}
+
+let preset = null;
+const source = (id) => SOURCES.find((s) => s.id === id);
+
+function renderDx() {
+  const r = diagnose(read("dx", DX));
+  const [title, text] = headline(r);
+  $("verdict").innerHTML = `<p class="big">${esc(title)}</p><p>${esc(text)}</p>` + r.conflicts.map((c) => `<p class="warn">${esc(c)}</p>`).join("");
+  const order = [...r.explanations].sort((a, b) => (b.id === r.lead) - (a.id === r.lead) || b.weight - a.weight);
+  $("explanations").innerHTML = order.map((e) => {
+    const s = source(e.source);
+    return `<div class="exp ${e.status}${e.status === "ruled-out" ? " off" : ""}"><b>${esc(NAMES[e.id])}</b><span class="tag">${STATUS[e.status]}</span><p>${esc(e.why)}${s ? ` <a href="${esc(s.url)}" target="_blank" rel="noopener">מקור</a>` : ""}</p></div>`;
+  }).join("");
+  $("conditions").innerHTML = r.conditions.map((c) => `<li><span class="m ${c.state}" aria-hidden="true">${MARK[c.state]}</span><span>${esc(c.label)}: ${MARK_TEXT[c.state]}</span></li>`).join("");
+  $("missing").innerHTML = r.missing.length ? r.missing.map((m) => `<li>${esc(m.text)}</li>`).join("") : "<li>לא חסרות ראיות מהרשימה.</li>";
+  $("summary").value = [
+    `אבחון איפוס מכסה: ${title}`, text, ...r.conflicts.map((c) => `סתירה: ${c}`), "",
+    ...order.map((e) => `${NAMES[e.id]}: ${STATUS[e.status]}. ${e.why}`), "",
+    "תשעת התנאים:", ...r.conditions.map((c) => `${MARK[c.state]} ${c.label}`), "",
+    "ראיות חסרות:", ...(r.missing.length ? r.missing.map((m) => `- ${m.text}`) : ["אין"]), "",
+    "מבוסס על נתונים שהוזנו ידנית ולא אומתו מול OpenAI.",
+  ].join("\n");
+  for (const b of $("presets").children) b.setAttribute("aria-pressed", String(b.dataset.id === preset));
+}
+
+function renderEl() {
+  const input = read("el", EL);
+  const dual = [null, "plus", "business"].includes(input.plan);
+  $("el-fiveHour").disabled = !dual;
+  $("el-fiveHour").parentElement.hidden = !dual;
+  $("el-weekly").parentElement.firstChild.textContent = input.plan === "go" ? "מכסה חודשית שנותרה (%)" : "מכסה שבועית שנותרה (%)";
+  const r = checkEligibility({ ...input, now: Date.now() });
+  const word = { yes: "אפשר", no: "אי אפשר", unknown: "חסר נתון" };
+  const route = (name, v, how) => `<div class="route"><p>${name}</p><p class="big">${word[v.status]}</p><p>${esc(v.why)}</p>${v.status === "yes" ? how : ""}</div>`;
+  $("el-out").innerHTML =
+    route("מימוש ידני", r.manual, "<p>באתר: <bdi>Usage settings</bdi>. ביישום: <bdi>Settings &gt; Usage &amp; billing</bdi>. ב־CLI: <bdi>/usage</bdi> ואז <bdi>Redeem reset</bdi>.</p>") +
+    route("בקשה מהעוזר ב־Codex", r.assistant, '<p>ניסוח מפורש לדוגמה. אין נוסח רשמי מחייב:</p><pre dir="rtl" style="text-align:right">השתמש באיפוס השמור הזמין בחשבון שלי כדי לחדש את מכסת השימוש.</pre>') +
+    `<p class="note">לפי <a href="${source("resets").url}" target="_blank" rel="noopener">התיעוד של OpenAI</a>, כפי שנקרא ב־23.12.2026.</p>`;
+}
+
+function renderCases() {
+  const list = CASES.filter((c) => (!$("f-type").value || c.type === $("f-type").value) && (!$("f-check").value || c.check === $("f-check").value));
+  $("f-count").textContent = `${list.length} מתוך ${CASES.length}`;
+  const L = ["מקור", "תאריך", "מנוי", "מכסה", "איפוסים", "הסבר חלופי", "דירוג"];
+  $("cases").innerHTML = list.map((c) => {
+    const link = `<span><a href="${esc(c.url)}" target="_blank" rel="noopener"><bdi>${esc(c.id)}</bdi></a><small>${c.check === "checked" ? "נקרא מחדש" : "לפי הדוח בלבד"}</small></span>`;
+    return `<tr>${[link, c.date, c.plan, c.quota, c.banked, c.alt, `<span><bdi>${c.rel}/${c.cause}</bdi></span>`].map((v, n) => `<td data-l="${L[n]}">${n === 0 || n === 6 ? v : `<span><bdi>${esc(v)}</bdi></span>`}</td>`).join("")}</tr>`;
+  }).join("") || '<tr><td colspan="7">אין מקרים שמתאימים לסינון.</td></tr>';
+}
+
+function copy(id, text, area) {
+  const msg = $(`${id}-msg`);
+  const fail = () => { if (area) { area.hidden = false; area.focus(); area.select(); } msg.textContent = "ההעתקה נחסמה. סמנו את הטקסט והעתיקו ידנית."; };
+  try { navigator.clipboard.writeText(text).then(() => { msg.textContent = "הועתק"; setTimeout(() => { msg.textContent = ""; }, 2500); }, fail); } catch { fail(); }
+}
+
+function start(saved) {
+  $("dx").innerHTML = DX.map(field("dx")).join("");
+  $("el").innerHTML = EL.map(field("el")).join("");
+  $("presets").innerHTML = PRESETS.map((p) => `<button type="button" data-id="${p.id}">${esc(p.label)}<small>${esc(p.note)}</small></button>`).join("") + '<button type="button" data-id="">מקרה חדש<small>טופס ריק</small></button>';
+  $("rulings").innerHTML = RULINGS.map(([c, v, en, s]) => `<tr><td data-l="טענה"><span>${esc(c)}</span></td><td data-l="הכרעה" class="${s}"><span>${v}<small>${en}</small></span></td></tr>`).join("");
+  $("mx-head").innerHTML = `<tr><th>מקרה</th>${diagnose({}).conditions.map((c) => `<th>${esc(c.label)}</th>`).join("")}</tr>`;
+  $("mx-body").innerHTML = CASES.map((c) => `<tr><td><bdi>${esc(c.id)}</bdi></td>${[...c.marks].map((m) => `<td><span class="m ${m}" role="img" aria-label="${MARK_TEXT[m]}">${MARK[m]}</span></td>`).join("")}</tr>`).join("");
+  const kinds = { official: "רשמי", user: "משתמשים", press: "עיתונות" };
+  $("timeline").innerHTML = TIMELINE.map(([t, x, k]) => `<li class="${k}"><time>${esc(t)}</time><span>${esc(x)}</span><span>${kinds[k]}</span></li>`).join("");
+  $("changes").innerHTML = CHANGES.map((c) => `<li>${esc(c)}</li>`).join("");
+  $("open").innerHTML = OPEN_QUESTIONS.map((c) => `<li>${esc(c)}</li>`).join("");
+  $("source-list").innerHTML = SOURCES.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener"><bdi>${esc(s.title)}</bdi></a><small>${kinds[s.kind]}, ${s.check === "checked" ? "נקרא מחדש" : "לפי הדוח בלבד"}${s.added ? ", נוסף אחרי הדוח" : ""}</small></li>`).join("");
+
+  preset = saved.dx ? saved.preset : "68112";
+  write("dx", DX, saved.dx || PRESETS[0].input);
+  write("el", EL, saved.el || { plan: "pro" });
+
+  $("presets").addEventListener("click", (ev) => {
+    const b = ev.target.closest("button");
+    if (!b) return;
+    preset = b.dataset.id;
+    write("dx", DX, (PRESETS.find((p) => p.id === preset) || { input: {} }).input);
+    changed();
+  });
+  $("dx").addEventListener("input", () => { preset = null; changed(); });
+  $("el").addEventListener("input", changed);
+  for (const id of ["dx", "el"]) $(id).addEventListener("submit", (ev) => ev.preventDefault());
+  for (const id of ["f-type", "f-check"]) $(id).addEventListener("input", renderCases);
+  $("copy-summary").addEventListener("click", () => copy("copy-summary", $("summary").value, $("summary")));
+  $("copy-guard").addEventListener("click", () => copy("copy-guard", $("guard").textContent));
+  renderDx(); renderEl(); renderCases();
+}
+
+const hot = window.claude?.hot;
+function changed() {
+  renderDx(); renderEl();
+  hot?.snapshot?.(() => ({ preset, dx: read("dx", DX), el: read("el", EL) }));
+}
+if (hot?.ready) hot.ready((d) => start(d || {})); else start(hot?.data ?? {});
+}
+</script>
+</body>
+</html>
