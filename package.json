@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "quota:build": "node quota-reset/build.mjs",
+    "quota:test": "node --test quota-reset/test/engine.test.js"
   },
   "dependencies": {
     "react": "^18.3.1",

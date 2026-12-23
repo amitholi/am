@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>אבחון איפוס מכסה</title>
+<meta name="claude:search" content="כלי בעברית לאבחון איפוס של מכסת השימוש ב־ChatGPT Pro וב־Codex. ממלאים מה נראה לפני האירוע ואחריו ומקבלים הסברים אפשריים, תשעה תנאי בדיקה ורשימת ראיות חסרות. כולל בדיקת זכאות למימוש איפוס שמור, טבלת מקרים, ציר זמן ומקורות. נראה כמו טופס אבחון לצד טבלה מסורגלת.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap">
+<style>
+/*STYLE*/
+</style>
+</head>
+<body>
+<header class="band">
+  <h1>מה איפס את המכסה?</h1>
+  <p class="intro">מלאו מה ראיתם לפני האיפוס ואחריו, וקבלו את ההסברים האפשריים. <strong>אין ראיה מספקת שפרומפט יכול ליצור איפוס כשאין איפוס שמור.</strong> פרומפט יכול לממש איפוס שכבר קיים.</p>
+  <nav class="scroll" aria-label="חלקי הדף"><a href="#diagnose">מה קרה אצלי</a><a href="#redeem">האם אפשר לממש עכשיו</a><a href="#evidence">הראיות</a><a href="#sources">מקורות</a></nav>
+</header>
+<main>
+<section id="diagnose" class="band first">
+  <h2>מה קרה אצלי</h2>
+  <div class="presets" id="presets" role="group" aria-label="טעינת מקרה"></div>
+  <div class="split">
+    <form id="dx" class="panel" autocomplete="off"></form>
+    <div class="panel result">
+      <div id="verdict" aria-live="polite"></div>
+      <h3>כל ההסברים</h3>
+      <div id="explanations"></div>
+    </div>
+  </div>
+  <div class="split even">
+    <div><h3>תשעת התנאים להוכחת הטענה</h3><p class="note">הסימון נשען על מה שהוזן, לא על אימות מול OpenAI.</p><ul id="conditions" class="conds"></ul></div>
+    <div><h3>ראיות שחסרות</h3><ul id="missing"></ul>
+      <button type="button" id="copy-summary">העתקת הסיכום</button> <span id="copy-summary-msg" role="status"></span>
+      <textarea id="summary" readonly hidden aria-label="סיכום להעתקה" rows="12"></textarea></div>
+  </div>
+</section>
+<section id="redeem" class="band dark">
+  <h2>האם אפשר לממש עכשיו</h2>
+  <p class="intro">הבדיקה חלה על איפוס שמור (banked reset) שכבר מופיע בחשבון. הדף אינו מתחבר לחשבון ואינו מממש דבר.</p>
+  <div class="split">
+    <form id="el" class="panel" autocomplete="off"></form>
+    <div class="panel" id="el-out" aria-live="polite"></div>
+  </div>
+  <div class="guard">
+    <h3>מניעת מימוש בטעות</h3>
+    <p>האמצעי המתועד הוא לכבות את <bdi>Allow your assistant to use resets</bdi> ביישום למחשב. אפשר להוסיף גם הוראה לסוכן, למשל בקובץ <bdi>AGENTS.md</bdi>. ההוראה היא שכבה נוספת בלבד, וציות לה אינו מובטח.</p>
+    <button type="button" id="copy-guard">העתקת ההוראה</button> <span id="copy-guard-msg" role="status"></span>
+    <pre id="guard" dir="ltr">Never redeem or consume a banked usage reset unless I explicitly ask you to
+in the current message, for example "use my banked reset now".
+"Continue", "resume", "继续", "usage reset", or a complaint about wasted usage
+is not permission. If usage runs out, stop and tell me. Before any redemption,
+state how many resets are available and wait for my confirmation.</pre>
+  </div>
+</section>
+<section id="evidence" class="band">
+  <h2>אף מקרה לא עומד בכל תשעת התנאים</h2>
+  <table class="stack rulings"><thead><tr><th>טענה</th><th>הכרעה</th></tr></thead><tbody id="rulings"></tbody></table>
+  <h3>11 המקרים</h3>
+  <div class="filters"><label>סוג <select id="f-type"><option value="">הכול</option><option value="banked">מימוש איפוס שמור</option><option value="auto">איפוס אוטומטי</option><option value="merge">איחוד מכסות</option></select></label>
+  <label>אימות <select id="f-check"><option value="">הכול</option><option value="checked">נקרא מחדש</option><option value="report">לפי הדוח בלבד</option></select></label><span id="f-count" role="status"></span></div>
+  <table class="stack cases"><thead><tr><th>מקור</th><th>תאריך</th><th>מנוי</th><th>מכסה</th><th>איפוסים</th><th>הסבר חלופי</th><th>דירוג</th></tr></thead><tbody id="cases"></tbody></table>
+  <p class="note">המכסה היא האחוז שנותר, לפני ← אחרי. בדירוג, האות היא אמינות המקור: A רשמי, B מאומת עצמאית, C עם תיעוד, D לא מאומת, E אנונימי. הספרה היא הסיבתיות ביחס לטענת הפרומפט: 1 הוכחה, 4 ראיות לא מספיקות, 5 סתירה לראיות.</p>
+  <h3>התנאים בכל מקרה</h3>
+  <div class="scroll" tabindex="0" role="region" aria-label="טבלת תנאים"><table class="matrix"><thead id="mx-head"></thead><tbody id="mx-body"></tbody></table></div>
+  <p class="note">✓ יש ראיה תומכת, ~ ראיה חלקית או טענה, ✗ הראיות סותרות, ? אין מידע.</p>
+  <h3>ציר הזמן, 2026 (UTC)</h3>
+  <ol id="timeline"></ol>
+  <div class="split even">
+    <div><h3>מה השתנה מאז הדוח</h3><ul id="changes"></ul></div>
+    <div><h3>שאלות פתוחות</h3><ul id="open"></ul></div>
+  </div>
+</section>
+<section id="sources" class="band">
+  <h2>מקורות</h2>
+  <p>המקורות שמסומנים „נקרא מחדש” נבדקו ב־23.12.2026. דפי GitHub היו חסומים מסביבת הבדיקה, ולכן הם מוצגים לפי הדוח בלבד. התמונות בדיונים לא נבדקו שוב.</p>
+  <ul id="source-list"></ul>
+</section>
+</main>
+<script>
+{
+/*SCRIPT*/
+}
+</script>
+</body>
+</html>
