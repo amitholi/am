@@ -8,7 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "quota:build": "node quota-reset/build.mjs",
-    "quota:test": "node --test quota-reset/test/engine.test.js"
+    "quota:test": "node --test quota-reset/test/engine.test.js quota-reset/test/codex-limits.test.js",
+    "quota:limits": "node quota-reset/codex-limits.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",
